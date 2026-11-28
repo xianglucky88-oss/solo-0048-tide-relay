@@ -30,6 +30,10 @@
     {
       "workflow_id": "replay",
       "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {briefing} from \"./server/voyage/briefing.mjs\"; const go=lane=>({kind:\"sail\",lane}); const k=kind=>({kind}); const data=[go(\"west\"),k(\"tune\"),k(\"wait\"),go(\"crossing\"),k(\"tune\"),go(\"creek\"),k(\"finish\")]; if(JSON.stringify(briefing(c,data))!==JSON.stringify(briefing(c,JSON.parse(JSON.stringify(data)))))process.exit(1); console.log(data.length);'"
+    },
+    {
+      "workflow_id": "venue-prefix",
+      "command": "node --input-type=module -e 'import {createApp} from \"./server/app.mjs\"; import {loadConfig} from \"./server/config.mjs\"; const s=createApp(loadConfig({...process.env,BASE_PATH:\"/event/\",VENUE:\"event\"})).listen(0,\"127.0.0.1\",async()=>{const p=s.address().port; const t=await (await fetch(`http://127.0.0.1:${p}/event/`)).text(); const a=await (await fetch(`http://127.0.0.1:${p}/event/api/tide-relay/briefing`)).json(); const f=await fetch(`http://127.0.0.1:${p}/api/tide-relay/briefing`); if(!t.includes(\"\\\"venue\\\":\\\"event\\\"\")||a.course.id!==\"outer-reach\"||f.status!==404)process.exit(1); console.log(\"event-venue\"); s.close();});'"
     }
   ]
 }

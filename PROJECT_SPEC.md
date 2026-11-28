@@ -12,14 +12,15 @@
 
 ## 接口
 
-`GET /api/tide-relay/briefing` 给出当前航图、预报和开局指令。`POST /api/tide-relay/replay` 接收指令记录，返回状态、选项、逐步日志和结算。
+接口与静态资源统一挂在部署期配置的入口前缀（`BASE_PATH`，缺省 `/`）之下：`GET <前缀>/api/tide-relay/briefing` 给出当前航图、预报和开局指令，`POST <前缀>/api/tide-relay/replay` 接收指令记录，返回状态、选项、逐步日志和结算。前缀之外的路径返回 404。场地代号 `VENUE` 注入入口页，作为浏览器存档命名空间，与入口前缀解耦，因此改挂前缀不丢存档。
 
 ## 模块
 
-- `server/http` 负责请求行与响应格式。
+- `server/config.mjs` 负责入口前缀与场地代号的部署期配置和校验。
+- `server/http` 负责请求行、响应格式与按前缀渲染入口页。
 - `server/course` 负责站点、周期、流向和可驶航道。
 - `server/voyage` 负责状态转换、校准和能源。
-- `public/js` 负责航图、行动预览和本地恢复。
+- `public/js` 负责航图、行动预览和按场地隔离的本地恢复。
 
 ## 验证
 

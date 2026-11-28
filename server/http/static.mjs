@@ -8,8 +8,20 @@ const types = new Map([
   ['.mjs', 'text/javascript; charset=utf-8']
 ])
 
-export async function staticFile(pathname) {
-  const name = pathname === '/' ? 'index.html' : pathname.slice(1)
+// 入口页模板：资源地址与前端配置在服务端按部署前缀渲染，
+// 页面无论从哪个前缀打开，都只从同一前缀加载资源和接口。
+export function renderIndex(config) {
+  const injected = `<script>window.TIDE_RELAY=${JSON.stringify({
+    basePath: config.basePath, venue: config.venue
+  })};</script>`
+  return readFile(new URL('../../public/index.html', import.meta.url), 'utf8')
+    .then(html => html
+      .replace('%INJECT_CONFIG%', injected)
+      .replaceAll('%BASE_PATH%', config.basePath))
+}
+
+export async function staticAsset(relativeName) {
+  const name = relativeName === '' ? 'index.html' : relativeName
   const type = types.get(extname(name))
   if (!type || !/^[a-z0-9/_-]+\.[a-z]+$/.test(name)) throw new InputError('找不到页面。', 404)
   try {

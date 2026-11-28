@@ -7,6 +7,11 @@
       "responsibility": "请求行与响应格式"
     },
     {
+      "id": "config",
+      "path": "server/config.mjs",
+      "responsibility": "入口前缀与场地代号的部署期配置和校验"
+    },
+    {
       "id": "course",
       "path": "server/course",
       "responsibility": "站点、周期、流向和可驶航道"
@@ -126,6 +131,22 @@
       "steps": [
         "从 POST replay 解析业务输入",
         "应用领域状态与边界，指令重放恢复相同状态"
+      ]
+    },
+    {
+      "id": "venue-prefix",
+      "name": "前缀场地部署",
+      "entry": "GET /event/ 与 /event/api/tide-relay/briefing",
+      "success": "页面、资源和接口只从入口前缀提供，并注入场地代号",
+      "failure": "前缀之外的路径返回 404",
+      "verification": "node --input-type=module -e 'import {createApp} from \"./server/app.mjs\"; import {loadConfig} from \"./server/config.mjs\"; const s=createApp(loadConfig({...process.env,BASE_PATH:\"/event/\",VENUE:\"event\"})).listen(0,\"127.0.0.1\",async()=>{const p=s.address().port; const t=await (await fetch(`http://127.0.0.1:${p}/event/`)).text(); const a=await (await fetch(`http://127.0.0.1:${p}/event/api/tide-relay/briefing`)).json(); const f=await fetch(`http://127.0.0.1:${p}/api/tide-relay/briefing`); if(!t.includes(\"\\\"venue\\\":\\\"event\\\"\")||a.course.id!==\"outer-reach\"||f.status!==404)process.exit(1); console.log(\"event-venue\"); s.close();});'",
+      "module_ids": [
+        "http",
+        "ui"
+      ],
+      "steps": [
+        "按 BASE_PATH 挂载静态资源与接口，按 VENUE 隔离浏览器存档",
+        "拒绝入口前缀之外的请求"
       ]
     }
   ],

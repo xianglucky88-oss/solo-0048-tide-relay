@@ -13,6 +13,22 @@ npm start
 
 浏览器访问 `http://127.0.0.1:4811`。可用 `PORT` 调整端口。前端由原生 HTML、CSS、JavaScript 构成。项目可离线运行，使用本机浏览器和 Node.js 标准库。
 
+## 多场地部署
+
+同一份代码可部署常设试玩与活动试玩两个场地，由两个环境变量区分：
+
+- `BASE_PATH`：入口前缀。页面、静态资源和接口都只挂在该前缀下，例如 `/practice/` 或 `/event/`。缺省为根路径 `/`。
+- `VENUE`：场地代号，决定浏览器 localStorage 的存档命名空间（键为 `tide-relay:v1:<VENUE>`）。缺省为 `default`。
+
+```bash
+# 常设场
+BASE_PATH=/practice/ npm start
+# 活动场
+BASE_PATH=/event/ VENUE=event npm start
+```
+
+两个场地的存档互不可见。入口前缀可以随部署调整（例如活动场改挂 `/weekend/event/`），只要 `VENUE` 保持不变，同一浏览器中的航次实录就会在新入口继续接上。反向代理只需把各自前缀转发到对应进程，两场地即可在同一域名下共存。
+
 ## 工作流
 
 - 开局航图。显示站点、六刻潮表和可用航道。
