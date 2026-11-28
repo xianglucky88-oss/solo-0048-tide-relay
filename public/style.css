@@ -124,12 +124,24 @@ button {
   cursor: pointer;
 }
 
-button:hover:not(:disabled) {
+button:hover:not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-button:disabled {
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#verdict:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+button:disabled,
+#orders button[aria-disabled="true"] {
   opacity: .63;
   cursor: default;
 }
@@ -166,6 +178,9 @@ button small {
   }
   .tools {
     margin-top: 8px;
+  }
+  .water,.orders,.ledger {
+    padding: 10px;
   }
 }
 
