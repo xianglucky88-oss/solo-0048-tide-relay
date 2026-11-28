@@ -24,3 +24,9 @@
 ## 验证
 
 `npm run build` 检查 ECMAScript 模块语法及服务装载。`.project-runtime.json` 记录可复跑的有界生产工作流检查。自动化测试套件留待后续。
+
+## 断网单文件版
+
+`npm run build:offline` 由 `scripts/build-offline.mjs`（零依赖的模块打包器）把 `server/course`、`server/voyage` 规则模块与 `public` 界面、样式内联成 `dist/tide-relay-offline.html`。该文件不发起网络请求，双击即可在浏览器中完成下令、载入、保存与本地存档，入口见 `offline/js/offline-main.mjs`，本机规则引擎见 `offline/js/offline-engine.mjs`。
+
+离线引擎与联网服务端复用同一份规则源码，输入输出契约与 `routes.mjs` 的 `briefing` / `replay` 一致；第 1 版指令记录两版互通。`npm run verify:offline` 在无浏览器环境下用 DOM 桩执行单文件产物，验证第 9 刻 98 分通关、潮窗拒绝显示该条指令原因并保留载入前航次、v1 记录载入与本地保存。
