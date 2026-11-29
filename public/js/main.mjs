@@ -6,6 +6,7 @@ import { drawOrders } from './order-board.mjs'
 import { showCalendar } from './calendar.mjs'
 import { showLog } from './log.mjs'
 import { showStatus } from './status.mjs'
+import { initPatrol } from './patrol.mjs'
 
 const q = selector => document.querySelector(selector)
 let voyage, busy = false
@@ -49,5 +50,6 @@ try {
   const first = await request('briefing')
   const record = loadVoyage()
   display(first, { version: 1, course: first.course.id, actions: [] }, false)
+  initPatrol(first)
   if (record) await transition(record)
 } catch (error) { message(error.message) }

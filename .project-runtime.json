@@ -30,6 +30,18 @@
     {
       "workflow_id": "replay",
       "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {briefing} from \"./server/voyage/briefing.mjs\"; const go=lane=>({kind:\"sail\",lane}); const k=kind=>({kind}); const data=[go(\"west\"),k(\"tune\"),k(\"wait\"),go(\"crossing\"),k(\"tune\"),go(\"creek\"),k(\"finish\")]; if(JSON.stringify(briefing(c,data))!==JSON.stringify(briefing(c,JSON.parse(JSON.stringify(data)))))process.exit(1); console.log(data.length);'"
+    },
+    {
+      "workflow_id": "patrol-notch",
+      "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {patrolQuery} from \"./server/patrol/patrol-query.mjs\"; const p=[[10,70],[10,60],[28,24],[36,24],[36,32],[22,59],[44,59],[44,70]]; const r=patrolQuery(c,{polygon:p,at:\"reed\",tick:3,power:6,target:\"skerry\",latestTick:8,minPower:4}); if(!r.result.feasible||r.result.arriveTick!==8||r.result.arrivePower!==4||r.lanes.find(l=>l.id===\"crossing\").inside)process.exit(1); console.log(r.result.board.length);'"
+    },
+    {
+      "workflow_id": "patrol-deadline",
+      "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {patrolQuery} from \"./server/patrol/patrol-query.mjs\"; const p=[[10,70],[10,60],[28,24],[36,24],[36,32],[22,59],[44,59],[44,70]]; const r=patrolQuery(c,{polygon:p,at:\"reed\",tick:3,power:6,target:\"skerry\",latestTick:7,minPower:4}); if(r.result.feasible)process.exit(1); console.log(\"no-route\");'"
+    },
+    {
+      "workflow_id": "patrol-rectangle",
+      "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {patrolQuery} from \"./server/patrol/patrol-query.mjs\"; const r=patrolQuery(c,{rectangle:{left:10,top:24,right:45,bottom:70},at:\"reed\",tick:3,power:6,target:\"skerry\",latestTick:8,minPower:4}); const a=r.result.actions; if(r.result.arriveTick!==5||r.result.arrivePower!==4||a.length!==2||a[0].kind!==\"wait\"||a[1].lane!==\"crossing\")process.exit(1); console.log(\"rect-ok\");'"
     }
   ]
 }
