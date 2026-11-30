@@ -30,6 +30,18 @@
     {
       "workflow_id": "replay",
       "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {briefing} from \"./server/voyage/briefing.mjs\"; const go=lane=>({kind:\"sail\",lane}); const k=kind=>({kind}); const data=[go(\"west\"),k(\"tune\"),k(\"wait\"),go(\"crossing\"),k(\"tune\"),go(\"creek\"),k(\"finish\")]; if(JSON.stringify(briefing(c,data))!==JSON.stringify(briefing(c,JSON.parse(JSON.stringify(data)))))process.exit(1); console.log(data.length);'"
+    },
+    {
+      "workflow_id": "relay-score",
+      "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {relayReplay} from \"./server/voyage/relay/relay-replay.mjs\"; import {relayScore} from \"./server/voyage/relay/relay-score.mjs\"; const o=(s,k,l)=>l?{ship:s,kind:k,lane:l}:{ship:s,kind:k}; const crews=[[o(\"A\",\"sail\",\"west\")],[o(\"B\",\"sail\",\"west\")],[],[o(\"A\",\"handover\"),o(\"B\",\"handover\")],[o(\"B\",\"tune\")],[o(\"B\",\"wait\")],[o(\"B\",\"sail\",\"crossing\")],[o(\"B\",\"tune\")],[],[o(\"B\",\"wait\")],[o(\"B\",\"sail\",\"creek\")],[],[o(\"B\",\"finish\")]]; const r=relayReplay(c,crews); const s=relayScore(c,r.state); if(r.rejected||!s.won||s.signal!==4||s.points!==97)process.exit(1); console.log(s.points);'"
+    },
+    {
+      "workflow_id": "relay-auto",
+      "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {relayReplay} from \"./server/voyage/relay/relay-replay.mjs\"; import {relayScore} from \"./server/voyage/relay/relay-score.mjs\"; const o=(s,k,l)=>l?{ship:s,kind:k,lane:l}:{ship:s,kind:k}; const w=[o(\"B\",\"wait\")]; const crews=[[o(\"A\",\"sail\",\"west\")],[o(\"B\",\"sail\",\"west\")],[],[o(\"A\",\"handover\"),o(\"B\",\"handover\")],[o(\"B\",\"tune\")],[o(\"B\",\"wait\")],[o(\"B\",\"sail\",\"crossing\")],[o(\"B\",\"tune\")],[],...Array.from({length:7},()=>[w[0]]),[o(\"B\",\"sail\",\"creek\")],[]]; const r=relayReplay(c,crews); const s=relayScore(c,r.state); if(r.rejected||r.state.tick!==18||r.state.ships.B.power!==5||s.points!==85)process.exit(1); console.log(s.points);'"
+    },
+    {
+      "workflow_id": "relay-atomic",
+      "command": "node --input-type=module -e 'import {outerReach as c} from \"./server/course/outer-reach.mjs\"; import {relayReplay} from \"./server/voyage/relay/relay-replay.mjs\"; const o=(s,k,l)=>l?{ship:s,kind:k,lane:l}:{ship:s,kind:k}; const r=relayReplay(c,[[o(\"A\",\"sail\",\"west\")],[o(\"B\",\"sail\",\"west\")],[o(\"A\",\"handover\"),o(\"B\",\"wait\")]]); if(r.rejected?.code!==\"handover\"||r.state.tick!==2||r.state.ships.B.task===null)process.exit(1); console.log(r.rejected.code);'"
     }
   ]
 }
